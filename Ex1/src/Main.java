@@ -14,6 +14,6 @@ public class Main {
         bt.postOrder();
         System.out.println("preorder (sorted): ");
         bt.preOrder();
-
+        System.out.println(bt.find(50));
     }
 }

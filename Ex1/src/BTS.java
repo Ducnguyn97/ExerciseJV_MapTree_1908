@@ -87,6 +87,21 @@ public class BTS<E extends Comparable<E>> extends AbstractTree<E> {
         preOrder(root);
     }
 
+    @Override
+    public boolean find(E element) {
+        TreeNode<E> current = root;
+        while (current != null) {
+            if(element.compareTo(current.element) <0){
+                current = current.left;
+            }else if(element.compareTo(current.element) > 0){
+                current = current.right;
+            }else {
+                return true;
+            }
+        }
+        return false;
+    }
+
     protected TreeNode<E> creatNewNode(E element) {
         return new TreeNode<>(element);
     }
