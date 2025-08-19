@@ -35,6 +35,47 @@ public class BTS<E extends Comparable<E>> extends AbstractTree<E> {
         size++;
         return false;
     }
+
+    @Override
+    public boolean delete(E element) {
+        TreeNode<E> parent = null;
+        TreeNode<E> current = root;
+        while (current != null) {
+            if(element.compareTo(current.element) <0){
+                parent = current;
+                current = current.left;
+            }else if(element.compareTo(current.element) > 0){
+                parent = current;
+                current = current.right;
+            }else break;
+        }
+        if(current == null) return false;
+        if(current.left ==null){
+            if(parent == null){
+                root = current.right;
+            }else if(element.compareTo(current.element) <0){
+                parent.left = current.right;
+            }else {
+                parent.right = current.right;
+            }
+        }else{
+            TreeNode<E> parentOfRight = current;
+            TreeNode<E> rightMost = current.left;
+
+            while(rightMost.right != null){
+                parentOfRight = rightMost;
+                rightMost = rightMost.right;
+            }
+            current.element = rightMost.element;
+            if(parentOfRight.right == rightMost){
+                parentOfRight.right = rightMost.left;
+            }else{
+                parentOfRight.left = rightMost.left;
+            }
+        }
+        return true;
+    }
+
     protected TreeNode<E> creatNewNode(E element) {
         return new TreeNode<>(element);
     }
@@ -48,4 +89,6 @@ public class BTS<E extends Comparable<E>> extends AbstractTree<E> {
     public void postOrder(){
         postOrder(root);
     }
+
+
 }

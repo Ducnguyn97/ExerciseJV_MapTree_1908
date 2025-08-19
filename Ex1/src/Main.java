@@ -9,7 +9,9 @@ public class Main {
         bt.insert(19);
         bt.insert(31);
         bt.insert(42);
+        bt.delete(42);
         System.out.println("postorder (sorted): ");
         bt.postOrder();
+
     }
 }
