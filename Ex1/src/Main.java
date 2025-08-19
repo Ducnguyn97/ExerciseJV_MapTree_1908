@@ -12,6 +12,8 @@ public class Main {
         bt.delete(42);
         System.out.println("postorder (sorted): ");
         bt.postOrder();
+        System.out.println("preorder (sorted): ");
+        bt.preOrder();
 
     }
 }

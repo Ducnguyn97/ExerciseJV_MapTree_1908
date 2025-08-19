@@ -76,6 +76,17 @@ public class BTS<E extends Comparable<E>> extends AbstractTree<E> {
         return true;
     }
 
+    public void preOrder(TreeNode<E> root) {
+        if(root == null) return;
+        System.out.print(root.element+ " ");
+        preOrder(root.left);
+        preOrder(root.right);
+    }
+    @Override
+    public void preOrder() {
+        preOrder(root);
+    }
+
     protected TreeNode<E> creatNewNode(E element) {
         return new TreeNode<>(element);
     }
@@ -83,7 +94,7 @@ public class BTS<E extends Comparable<E>> extends AbstractTree<E> {
         if(root == null) return;
         postOrder(root.left);
         postOrder(root.right);
-        System.out.println(root.element+ "");
+        System.out.print(root.element+ " ");
     }
     @Override
     public void postOrder(){
